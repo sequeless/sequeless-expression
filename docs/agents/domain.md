@@ -13,11 +13,11 @@
 
 Skills and agents reading domain docs follow these rules:
 
-1. **Glossary first**: Always read `GLOSSARY.md` before an ADR, since terms are defined there.
+1. **Glossary first**: Always read `GLOSSARY.md` before an ADR. The glossary defines the terms.
 2. **One glossary**: There is one shared glossary for the whole repo.
-3. **ADR structure**: Each ADR is a Markdown file in `docs/adr/` with a kebab-case name (e.g., `0001-event-sourcing.md`). Use the [ADR template](https://adr.github.io/madr/) or your own format, but include a **Status** field (Proposed, Accepted, Deprecated, Superseded).
-4. **Linking**: ADRs may reference each other; use relative links (e.g., `[0002](0002-caching-strategy.md)`).
+3. **ADR structure**: Each ADR is a Markdown file in `docs/adr/` with a kebab-case name (e.g., `0001-event-sourcing.md`). Use the Nygard format in `docs/adr/_template.md`. Status values: proposed, accepted or superseded.
+4. **Linking**: ADRs may reference each other. Use relative links (e.g., `[0002](0002-caching-strategy.md)`).
 
 ## For humans
 
-Edit `GLOSSARY.md` to define domain terms and concepts. Create ADRs in `docs/adr/` to record decisions about architecture, tech choices, and design trade-offs. The skills will read these to understand your project's language and reasoning.
+Edit `GLOSSARY.md` to define domain terms and concepts. Create ADRs in `docs/adr/` to record decisions about architecture, tech choices, and design trade-offs. The skills read these files to learn the project language and reasons.
