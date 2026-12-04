@@ -1,6 +1,6 @@
 # Glossary
 
-Domain terms for this repo. Add terms as the domain takes shape (see docs/agents/domain.md).
+Domain terms for this repo. Add terms when the domain changes (see docs/agents/domain.md).
 
 - **Expression**: JEXL-family text evaluated by an `ExpressionPort`.
 - **Port**: the `ExpressionPort` interface that callers evaluate expressions through.
@@ -10,3 +10,5 @@ Domain terms for this repo. Add terms as the domain takes shape (see docs/agents
 - **Principal**: the `principalId` of an `ExpressionContext`, bound as `principal`.
 - **State**: the `selfState` value of an `ExpressionContext`, reached as `self.state`.
 - **Template**: text with `${expr}` placeholders, rendered by `renderTemplate`.
+- **Contract**: the `ExpressionContract` tests that each adapter must pass.
+- **Sandbox**: the JEXL permission set that limits the Java packages and classes an expression can use.

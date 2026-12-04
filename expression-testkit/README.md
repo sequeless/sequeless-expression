@@ -7,4 +7,5 @@ an implementation. Subclass it and return your implementation from `port()`. The
 - Coordinates: `org.sequeless:expression-testkit`, latest release.
 - Compile-scope dependencies: `expression-api`, `kernel-values`, `junit-jupiter-api` and
   `assertj-core`. Consumers also need a JUnit 6 engine to run the tests.
-- The contract does not test every clause of `ExpressionPort`'s Javadoc.
+- The contract does not test every clause of the `ExpressionPort` Javadoc. A passing contract is
+  necessary, not sufficient.
