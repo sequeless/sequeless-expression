@@ -1,35 +1,79 @@
 # sequeless-expression
 
-This library evaluates expressions in a safe sandbox. Sequeless services use it to make decisions and to calculate values from data.
+sequeless-expression is a Java library that evaluates JEXL expressions in a sandbox and returns each result as a `Value`. An expression is short text, for example `self.owner == principal`. Sequeless services use the library to make decisions and to calculate values from data.
 
-## What it does
-
-An expression is a short text in the JEXL language, for example `self.owner == principal`. The library returns the result as a `Value`.
-
-## Who uses it
+## Use it
 
 Sequeless services inject `ExpressionPort` to evaluate guards, `sq:value` and `sq:expression`, and template placeholders.
 
-- It evaluates the guards on state machine transitions. A guard decides if a transition can occur.
-- It evaluates `sq:value` and `sq:expression` on the SetProperty and CreateObject steps.
-- It renders the `${expr}` templates on the Webhook and Log steps.
+- `sequeless-store` evaluates the guards on state machine transitions. A guard decides whether a transition can occur.
+- `sequeless-automation` evaluates `sq:value` and `sq:expression` on the SetProperty and CreateObject steps.
+- `sequeless-automation` renders the `${expr}` templates on the Webhook and Log steps.
 
-## Status
+Consumers need the Java runtime named in Status. They also need the GitHub Packages repository and a read token, as described in Build and test.
 
-Each module releases on its own. These are the current versions:
+1. Declare the GitHub Packages repository in your POM:
 
-- `expression-api` 0.1.2
-- `expression-testkit` 0.1.2
-- `expression-jexl-adapter` 0.1.3
-- `expression-spring-boot-autoconfig` 0.1.4
+```xml
+<repositories>
+  <repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/sequeless/*</url>
+  </repository>
+</repositories>
+```
 
-The root POM aggregates the modules and has no release. release-please creates the releases.
+2. Add the autoconfiguration module to your POM. Set `<version>` to a release listed in Status:
 
-## How it fits the org
+```xml
+<dependency>
+  <groupId>org.sequeless</groupId>
+  <artifactId>expression-spring-boot-autoconfig</artifactId>
+  <version><!-- see Status --></version>
+</dependency>
+```
 
-The modules inherit `sequeless-build-parent` 0.1.3. The modules use the `Value` type from `kernel-values` 0.1.0. The release workflow publishes the artifacts to GitHub Packages.
+3. Select the JEXL adapter with `sequeless.expression.adapter=jexl`.
 
-## Public contracts
+4. Inject the port and evaluate a fixed expression against bindings your application builds:
+
+```java
+import java.util.Map;
+import java.util.Optional;
+import org.sequeless.expression.api.ExpressionContext;
+import org.sequeless.expression.api.ExpressionPort;
+import org.sequeless.kernel.values.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+public class OwnerCheck {
+
+    private final ExpressionPort expressions;
+
+    public OwnerCheck(ExpressionPort expressions) {
+        this.expressions = expressions;
+    }
+
+    public Value isOwner(String ownerId, String userId) {
+        ExpressionContext context = new ExpressionContext(
+                Map.of("owner", Value.text(ownerId)), Optional.empty(), userId);
+        return expressions.evaluate("self.owner == principal", context);
+    }
+}
+```
+
+For the details, see [enable the JEXL adapter](docs/how-to/enable-the-jexl-adapter.md).
+
+## Modules
+
+| Module | Purpose |
+|---|---|
+| [`expression-api`](expression-api/) | The `ExpressionPort` SPI and its context and exception types. |
+| [`expression-testkit`](expression-testkit/) | `ExpressionContract`, the contract that every port must pass. |
+| [`expression-jexl-adapter`](expression-jexl-adapter/) | `JexlExpressionPort`, the default sandboxed adapter. |
+| [`expression-spring-boot-autoconfig`](expression-spring-boot-autoconfig/) | Wires the JEXL port when `sequeless.expression.adapter=jexl`. |
+
+## Contracts and design
 
 - The Maven coordinates are `org.sequeless:expression-api`.
 - The `ExpressionPort` interface provides `evaluate` and `renderTemplate`.
@@ -37,8 +81,6 @@ The modules inherit `sequeless-build-parent` 0.1.3. The modules use the `Value` 
 - `ExpressionException` is unchecked. It extends `RuntimeException`.
 - `ExpressionContract` in `expression-testkit` is the adapter contract.
 - The property `sequeless.expression.adapter=jexl` selects the JEXL adapter.
-
-## Design
 
 Callers use the `ExpressionPort` interface. An adapter supplies the implementation. The default adapter is `JexlExpressionPort`. You can write a different adapter. Each adapter must pass the testkit contract. A passing contract is necessary but not sufficient. The contract does not test every clause of the port Javadoc.
 
@@ -110,7 +152,7 @@ flowchart TD
     kv[kernel-values]
     junit[JUnit Jupiter API]
     assertj[AssertJ]
-    jexl3[Commons JEXL 3]
+    jexl3[Commons JEXL]
     bootauto[Spring Boot autoconfigure]
     springctx[Spring Context]
     root -->|aggregates| api
@@ -136,22 +178,32 @@ flowchart TD
     autoconfig --> springctx
 ```
 
-## Safety
+### Safety
 
 The JEXL adapter permits `java.lang`, `java.math`, `java.text`, `java.util` and `java.time`. It blocks the classes `Runtime`, `System`, `ProcessBuilder`, `Process`, `RuntimePermission`, `SecurityManager`, `Thread`, `ThreadGroup`, `Class` and `ClassLoader`. It blocks the packages `java.lang.reflect`, `java.lang.invoke`, `java.lang.instrument`, `java.lang.management`, `java.lang.ref`, `java.lang.annotation`, `java.net` and `java.rmi`. Strict mode makes an undefined variable an error. An expression sees two bindings: `self` and `principal`.
 
-## Modules
+## Status
 
-| Module | Contents | Dependencies |
-|---|---|---|
-| [`expression-api`](expression-api/README.md) | `ExpressionPort`, `ExpressionContext`, `ExpressionException` | `kernel-values` |
-| [`expression-testkit`](expression-testkit/README.md) | `ExpressionContract`, the contract that every port must pass | `expression-api`, `kernel-values`, JUnit Jupiter API, AssertJ |
-| `expression-jexl-adapter` | `JexlExpressionPort`, the default sandboxed adapter | `expression-api`, `kernel-values`, Commons JEXL 3 |
-| [`expression-spring-boot-autoconfig`](expression-spring-boot-autoconfig/README.md) | Wires the JEXL port when `sequeless.expression.adapter=jexl` | `expression-api`, `expression-jexl-adapter`, Spring Boot autoconfigure, Spring Context |
+The modules are pre-1.0. Each module releases on its own. The versions below come from `.release-please-manifest.json`:
 
-## Build
+- `expression-api` 0.1.2
+- `expression-testkit` 0.1.2
+- `expression-jexl-adapter` 0.1.3
+- `expression-spring-boot-autoconfig` 0.1.4
 
-Maven reads the GitHub Packages registry, so you need a token with `read:packages` and a `github` server entry in `~/.m2/settings.xml`:
+The root POM aggregates the modules and has no release. release-please creates the releases. The release workflow publishes the artifacts to GitHub Packages.
+
+The modules inherit `sequeless-build-parent` 0.1.3 and use `kernel-values` 0.1.0. The build needs JDK 25. Library modules compile to release 21, so consumers need Java 21 at runtime. The JEXL adapter uses Commons JEXL 3.6.2. The autoconfiguration module compiles against Spring Boot 4.1.1. The project tests no other Spring Boot version.
+
+No open issue asks for new operations or sandbox changes. Issue #1 tracks dependency updates through Renovate. Recent merged pull requests cover the port import (#2), consumer documentation (#18) and an ASD-STE100 README rewrite (#20).
+
+## Build and test
+
+Prerequisites:
+
+- The JDK named in Status. The repo commits the Maven wrapper (`./mvnw`), so you need no local Maven install.
+- A GitHub token with `read:packages`. Maven reads the GitHub Packages registry with it. Export it before you run a `make` target: `export PACKAGES_READ_TOKEN=<PAT with read:packages>`.
+- A `github` server entry in `~/.m2/settings.xml` that uses the same token:
 
 ```xml
 <server>
@@ -162,81 +214,27 @@ Maven reads the GitHub Packages registry, so you need a token with `read:package
 ```
 
 ```bash
-export PACKAGES_READ_TOKEN=<PAT with read:packages>
-make verify    # ./mvnw -B verify
+make verify    # full build, tests and quality gates
+make test      # fast unit tests only
+make fmt       # apply Spotless formatting
 ```
 
-The build needs JDK 25. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `make fmt` before `make verify` if Spotless reports a layout difference.
-
-## Quick start
-
-Consumers need Java 21 at runtime, and the GitHub Packages repository and token above. The autoconfiguration module compiles against Spring Boot 4.1.1. The project tests no other Spring Boot version. Maven also downloads `kernel-values` from GitHub Packages.
-
-1. Declare the GitHub Packages repository in your POM:
-
-```xml
-<repositories>
-  <repository>
-    <id>github</id>
-    <url>https://maven.pkg.github.com/sequeless/*</url>
-  </repository>
-</repositories>
-```
-
-2. Add the autoconfiguration module to your POM. Use the latest release for `<version>`:
-
-```xml
-<dependency>
-  <groupId>org.sequeless</groupId>
-  <artifactId>expression-spring-boot-autoconfig</artifactId>
-  <version><!-- latest release --></version>
-</dependency>
-```
-
-3. Select the JEXL adapter with `sequeless.expression.adapter=jexl`.
-
-4. Inject the port and evaluate a fixed expression against bindings your application builds:
-
-```java
-import java.util.Map;
-import java.util.Optional;
-import org.sequeless.expression.api.ExpressionContext;
-import org.sequeless.expression.api.ExpressionPort;
-import org.sequeless.kernel.values.Value;
-import org.springframework.stereotype.Component;
-
-@Component
-public class OwnerCheck {
-
-    private final ExpressionPort expressions;
-
-    public OwnerCheck(ExpressionPort expressions) {
-        this.expressions = expressions;
-    }
-
-    public Value isOwner(String ownerId, String userId) {
-        ExpressionContext context = new ExpressionContext(
-                Map.of("owner", Value.text(ownerId)), Optional.empty(), userId);
-        return expressions.evaluate("self.owner == principal", context);
-    }
-}
-```
-
-For the details, see [enable the JEXL adapter](docs/how-to/enable-the-jexl-adapter.md).
-
-## Direction
-
-No open issue asks for new operations or sandbox changes. Issue #1 tracks dependency updates through Renovate. Recent work covers the import of the port, adapter and contract (#2), consumer documentation (#18) and an ASD-STE100 README rewrite (#20).
+Run `make fmt` before `make verify` if Spotless reports a layout difference. Contributor setup and the release process are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 
-- [Implement an expression port](docs/how-to/implement-an-expression-port.md)
-- [Enable the JEXL adapter](docs/how-to/enable-the-jexl-adapter.md)
-- Module READMEs: [expression-api](expression-api/README.md),
-  [expression-testkit](expression-testkit/README.md),
-  [expression-spring-boot-autoconfig](expression-spring-boot-autoconfig/README.md)
+- How-to guides: [implement an expression port](docs/how-to/implement-an-expression-port.md) and [enable the JEXL adapter](docs/how-to/enable-the-jexl-adapter.md).
+- Module READMEs: [expression-api](expression-api/README.md), [expression-testkit](expression-testkit/README.md) and [expression-spring-boot-autoconfig](expression-spring-boot-autoconfig/README.md).
+- [Architecture decisions](docs/adr/) and [domain terms](GLOSSARY.md).
+- [Contributing](CONTRIBUTING.md): setup, workflow and the release process.
 
-Architecture decisions are in [docs/adr/](docs/adr/). Domain terms are in [GLOSSARY.md](GLOSSARY.md).
+## Related repositories
+
+- `sequeless-build`: supplies the parent POM `sequeless-build-parent` and the reusable release workflow.
+- `sequeless-kernel`: supplies `kernel-values` through GitHub Packages. It defines the `Value` type.
+- `sequeless-store`: consumes the port to evaluate state machine guards.
+- `sequeless-automation`: consumes the port to evaluate action values and render action templates.
+- `sequeless-prototype`: the prototype application, which injects the port and enables the JEXL adapter.
 
 ## License
 
