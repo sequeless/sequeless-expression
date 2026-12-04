@@ -9,7 +9,7 @@ Library modules build with `--release 21` through the `sequeless-build` parent. 
 always 25. Maven reads the `github` package registry, so a read token is needed:
 
 ```bash
-export PACKAGES_READ_TOKEN=<PAT with read:packages>   # locally; CI reads the org secret
+export GITHUB_PACKAGES_TOKEN=<PAT with read:packages>   # locally; CI reads the PACKAGES_READ_TOKEN org secret
 make verify    # confirm a green baseline
 ```
 

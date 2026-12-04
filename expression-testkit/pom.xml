@@ -43,7 +43,7 @@
     <dependency>
       <groupId>org.sequeless</groupId>
       <artifactId>kernel-values</artifactId>
-      <version>0.1.0</version>
+      <version>0.1.1</version>
     </dependency>
     <!-- Compile scope on purpose: the contract classes are the library, and they extend JUnit and AssertJ. -->
     <dependency>

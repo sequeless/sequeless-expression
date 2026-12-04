@@ -193,7 +193,7 @@ The modules are pre-1.0. Each module releases on its own. The versions below com
 
 The root POM aggregates the modules and has no release. release-please creates the releases. The release workflow publishes the artifacts to GitHub Packages.
 
-The modules inherit `sequeless-build-parent` 0.1.3 and use `kernel-values` 0.1.0. The build needs JDK 25. Library modules compile to release 21, so consumers need Java 21 at runtime. The JEXL adapter uses Commons JEXL 3.6.2. The autoconfiguration module compiles against Spring Boot 4.1.1. The project tests no other Spring Boot version.
+The modules inherit `sequeless-build-parent` 0.1.3 and use `kernel-values` 0.1.1. The build needs JDK 25. Library modules compile to release 21, so consumers need Java 21 at runtime. The JEXL adapter uses Commons JEXL 3.6.2. The autoconfiguration module compiles against Spring Boot 4.1.1. The project tests no other Spring Boot version.
 
 No open issue asks for new operations or sandbox changes. Issue #1 tracks dependency updates through Renovate. Recent merged pull requests cover the port import (#2), consumer documentation (#18) and an ASD-STE100 README rewrite (#20).
 
@@ -202,14 +202,14 @@ No open issue asks for new operations or sandbox changes. Issue #1 tracks depend
 Prerequisites:
 
 - The JDK named in Status. The repo commits the Maven wrapper (`./mvnw`), so you need no local Maven install.
-- A GitHub token with `read:packages`. Maven reads the GitHub Packages registry with it. Export it before you run a `make` target: `export PACKAGES_READ_TOKEN=<PAT with read:packages>`.
+- A GitHub token with `read:packages`. Maven reads the GitHub Packages registry with it. Export it before you run a `make` target: `export GITHUB_PACKAGES_TOKEN=<PAT with read:packages>`.
 - A `github` server entry in `~/.m2/settings.xml` that uses the same token:
 
 ```xml
 <server>
   <id>github</id>
   <username>YOUR_GITHUB_USERNAME</username>
-  <password>${env.PACKAGES_READ_TOKEN}</password>
+  <password>${env.GITHUB_PACKAGES_TOKEN}</password>
 </server>
 ```
 
