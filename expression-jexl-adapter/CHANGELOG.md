@@ -8,6 +8,20 @@
     * org.sequeless:expression-api bumped to 0.1.2,
     * org.sequeless:expression-testkit bumped to 0.1.2
 
+## [0.1.4](https://github.com/sequeless/sequeless-expression/compare/expression-jexl-adapter-v0.1.3...expression-jexl-adapter-v0.1.4) (2026-12-05)
+
+
+### Bug Fixes
+
+* pin kernel-values to 0.1.1 ([#26](https://github.com/sequeless/sequeless-expression/issues/26)) ([28e8b9a](https://github.com/sequeless/sequeless-expression/commit/28e8b9aa950eafdd0f17189e8a82b22931292549))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+    * org.sequeless:expression-api bumped to 0.1.3,
+    * org.sequeless:expression-testkit bumped to 0.1.3
+
 ## [0.1.3](https://github.com/sequeless/sequeless-expression/compare/expression-jexl-adapter-v0.1.2...expression-jexl-adapter-v0.1.3) (2026-11-13)
 
 
