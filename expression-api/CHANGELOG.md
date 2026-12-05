@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/sequeless/sequeless-expression/compare/expression-api-v0.1.2...expression-api-v0.1.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* pin kernel-values to 0.1.1 ([#26](https://github.com/sequeless/sequeless-expression/issues/26)) ([28e8b9a](https://github.com/sequeless/sequeless-expression/commit/28e8b9aa950eafdd0f17189e8a82b22931292549))
+
 ## [0.1.2](https://github.com/sequeless/sequeless-expression/compare/expression-api-v0.1.1...expression-api-v0.1.2) (2026-11-11)
 
 
