@@ -1,6 +1,6 @@
 # Glossary
 
-Domain terms for this repo. Add terms when the domain changes (see docs/agents/domain.md).
+Domain terms for this repo. Add terms when the domain changes (see docs/agents/domain.md in sequeless-home).
 
 - **Expression**: JEXL-family text evaluated by an `ExpressionPort`.
 - **Port**: the `ExpressionPort` interface that callers evaluate expressions through.
