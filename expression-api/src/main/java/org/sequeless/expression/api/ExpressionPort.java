@@ -1,5 +1,7 @@
 package org.sequeless.expression.api;
 
+import java.util.List;
+import java.util.Objects;
 import org.sequeless.kernel.values.Value;
 
 /**
@@ -80,4 +82,26 @@ public interface ExpressionPort {
      *     a static method/class reference, or evaluates to JEXL-{@code null}
      */
     String renderTemplate(String template, ExpressionContext context);
+
+    /**
+     * Checks {@code expression} for syntax, without evaluating it. It checks syntax only: it never
+     * evaluates the expression, never reads an {@link ExpressionContext}, and never runs a method
+     * call. So a name that does not exist is not reported, and neither is a sandbox rejection,
+     * which happens at evaluation time.
+     *
+     * <p>The default returns an empty list, which means "not checked by this implementation", not
+     * "parses". An implementation that overrides this method returns an empty list only for text
+     * that parses, and reports each syntax error it finds as an {@link ExpressionDiagnostic}. A
+     * caller may read an empty list as "parses" only when it knows its implementation overrides
+     * this method.
+     *
+     * @param expression the JEXL source to check, with no {@code ${}} wrapper; must not be {@code
+     *     null}
+     * @return the problems found, empty if none were found or this implementation does not check
+     * @throws NullPointerException if {@code expression} is {@code null}
+     */
+    default List<ExpressionDiagnostic> validate(String expression) {
+        Objects.requireNonNull(expression, "expression must not be null");
+        return List.of();
+    }
 }

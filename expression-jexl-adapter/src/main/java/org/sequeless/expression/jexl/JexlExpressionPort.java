@@ -13,10 +13,12 @@ import org.apache.commons.jexl3.JexlBuilder;
 import org.apache.commons.jexl3.JexlContext;
 import org.apache.commons.jexl3.JexlEngine;
 import org.apache.commons.jexl3.JexlException;
+import org.apache.commons.jexl3.JexlInfo;
 import org.apache.commons.jexl3.JxltEngine;
 import org.apache.commons.jexl3.MapContext;
 import org.apache.commons.jexl3.introspection.JexlPermissions;
 import org.sequeless.expression.api.ExpressionContext;
+import org.sequeless.expression.api.ExpressionDiagnostic;
 import org.sequeless.expression.api.ExpressionException;
 import org.sequeless.expression.api.ExpressionPort;
 import org.sequeless.kernel.values.BoolValue;
@@ -145,6 +147,47 @@ public final class JexlExpressionPort implements ExpressionPort {
             throw new ExpressionException("template evaluated to null, which Value cannot represent: " + template);
         }
         return result instanceof String text ? text : String.valueOf(result);
+    }
+
+    /**
+     * Parses {@code expression} with {@link JexlEngine#createExpression} and never evaluates it, so
+     * the {@link #PERMISSIONS} sandbox, which acts at evaluation time, does not apply. A blank
+     * expression is reported before parsing, because JEXL accepts an empty string.
+     */
+    @Override
+    public List<ExpressionDiagnostic> validate(String expression) {
+        Objects.requireNonNull(expression, "expression must not be null");
+        if (expression.isBlank()) {
+            return List.of(new ExpressionDiagnostic(
+                    ExpressionDiagnostic.Severity.ERROR, "expression must not be blank", 0, 0, 0));
+        }
+        try {
+            engine.createExpression(expression);
+            return List.of();
+        } catch (JexlException e) {
+            return List.of(diagnosticOf(e));
+        }
+    }
+
+    /**
+     * Builds the diagnostic for a parse failure. The position is taken from the exception's {@link
+     * JexlInfo} only when both line and column are at least 1; otherwise both are {@code 0}. The
+     * message is the exception's own message, or its class name when that is blank. The expression
+     * text is not repeated.
+     */
+    private static ExpressionDiagnostic diagnosticOf(JexlException e) {
+        JexlInfo info = e.getInfo();
+        int line = 0;
+        int column = 0;
+        if (info != null && info.getLine() >= 1 && info.getColumn() >= 1) {
+            line = info.getLine();
+            column = info.getColumn();
+        }
+        String message = e.getMessage();
+        if (message == null || message.isBlank()) {
+            message = e.getClass().getSimpleName();
+        }
+        return new ExpressionDiagnostic(ExpressionDiagnostic.Severity.ERROR, message, line, column, 0);
     }
 
     private JexlContext bindings(ExpressionContext context) {
