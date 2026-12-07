@@ -7,6 +7,10 @@
 * The following workspace dependencies were updated
     * org.sequeless:expression-jexl-adapter bumped to 0.1.3
 
+* The following workspace dependencies were updated
+    * org.sequeless:expression-api bumped to 0.1.4,
+    * org.sequeless:expression-jexl-adapter bumped to 0.1.5
+
 ## [0.1.5](https://github.com/sequeless/sequeless-expression/compare/expression-spring-boot-autoconfig-v0.1.4...expression-spring-boot-autoconfig-v0.1.5) (2026-12-05)
 
 

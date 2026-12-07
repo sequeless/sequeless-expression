@@ -8,6 +8,20 @@
     * org.sequeless:expression-api bumped to 0.1.2,
     * org.sequeless:expression-testkit bumped to 0.1.2
 
+## [0.1.5](https://github.com/sequeless/sequeless-expression/compare/expression-jexl-adapter-v0.1.4...expression-jexl-adapter-v0.1.5) (2026-12-07)
+
+
+### Features
+
+* **expression:** add syntax validation to the expression port ([4a96e25](https://github.com/sequeless/sequeless-expression/commit/4a96e25c0729ada5ce8d1ec6eceae7d7fc6f43d5))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+    * org.sequeless:expression-api bumped to 0.1.4,
+    * org.sequeless:expression-testkit bumped to 0.1.4
+
 ## [0.1.4](https://github.com/sequeless/sequeless-expression/compare/expression-jexl-adapter-v0.1.3...expression-jexl-adapter-v0.1.4) (2026-12-05)
 
 
