@@ -144,6 +144,23 @@ public abstract class ExpressionContract {
         assertThatThrownBy(() -> port.evaluate("self.title +", emptyContext())).isInstanceOf(ExpressionException.class);
     }
 
+    @Test
+    void validateRejectsNullExpression() {
+        ExpressionPort port = port();
+        assertThatNullPointerException().isThrownBy(() -> port.validate(null));
+    }
+
+    /**
+     * Asserts only that a well-formed guard yields no diagnostics. It does not assert an ERROR for
+     * malformed input: the interface default returns an empty list, and this contract binds every
+     * implementation, including those that do not check syntax.
+     */
+    @Test
+    void validateAcceptsAWellFormedGuard() {
+        ExpressionPort port = port();
+        assertThat(port.validate("self.amount > 5")).isEmpty();
+    }
+
     private static ExpressionContext emptyContext() {
         return context(Map.of(), Optional.empty(), "user-1");
     }
