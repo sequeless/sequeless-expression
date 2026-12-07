@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/sequeless/sequeless-expression/compare/expression-api-v0.1.3...expression-api-v0.1.4) (2026-12-07)
+
+
+### Features
+
+* **expression:** add syntax validation to the expression port ([4a96e25](https://github.com/sequeless/sequeless-expression/commit/4a96e25c0729ada5ce8d1ec6eceae7d7fc6f43d5))
+
 ## [0.1.3](https://github.com/sequeless/sequeless-expression/compare/expression-api-v0.1.2...expression-api-v0.1.3) (2026-12-05)
 
 
