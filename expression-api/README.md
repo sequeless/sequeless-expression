@@ -1,8 +1,6 @@
 # expression-api
 
-The `ExpressionPort` interface and the types around it: `ExpressionContext`, the bindings an
-expression sees, and `ExpressionException`, which evaluation throws when an expression cannot
-produce a result.
+The `ExpressionPort` interface and its types: `ExpressionContext` with the bindings an expression sees, and `ExpressionException`, which evaluation throws when an expression cannot produce a result.
 
 - Coordinates: `org.sequeless:expression-api`, latest release.
 - Depends on: `kernel-values`, for the `Value` results.

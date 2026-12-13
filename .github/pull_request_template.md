@@ -1,5 +1,5 @@
 <!--
-PR titles MUST be Conventional Commits (feat:, fix:, docs:, refactor:, test:, chore:, build:, ci:, perf:);
+PR titles MUST be Conventional Commits (feat:, fix:, docs:, refactor:, test:, chore:, build:, ci:, perf:, style:, revert:);
 the title drives versioning and the changelog on squash-merge.
 -->
 
