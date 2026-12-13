@@ -29,7 +29,7 @@ Consumers need the Java runtime named in Status. They also need the GitHub Packa
 <dependency>
   <groupId>org.sequeless</groupId>
   <artifactId>expression-spring-boot-autoconfig</artifactId>
-  <version><!-- see Status --></version>
+  <version>VERSION</version>
 </dependency>
 ```
 
@@ -186,10 +186,10 @@ The JEXL adapter permits `java.lang`, `java.math`, `java.text`, `java.util` and 
 
 The modules are pre-1.0. Each module releases on its own. The versions below come from `.release-please-manifest.json`:
 
-- `expression-api` 0.1.2
-- `expression-testkit` 0.1.2
-- `expression-jexl-adapter` 0.1.3
-- `expression-spring-boot-autoconfig` 0.1.4
+- `expression-api` 0.1.4
+- `expression-testkit` 0.1.4
+- `expression-jexl-adapter` 0.1.5
+- `expression-spring-boot-autoconfig` 0.1.7
 
 The root POM aggregates the modules and has no release. release-please creates the releases. The release workflow publishes the artifacts to GitHub Packages.
 
